@@ -22,7 +22,7 @@ def images_for(slug):
     d = os.path.join(IMG, slug)
     if not os.path.isdir(d):
         return []
-    return sorted(f for f in os.listdir(d) if f.lower().endswith((".webp", ".jpg", ".png", ".gif", ".mp4")))
+    return sorted(f for f in os.listdir(d) if f.lower().endswith((".webp", ".jpg", ".png", ".gif")))
 
 
 def head(title, desc, depth=0, og_img=None, body_class=""):
@@ -212,14 +212,31 @@ def gallery_html(c, imgs):
         if (j - i) % 2 == 1:
             items[j - 1][3] = "full"
         i = j
+    anim = []
+    for a in c.get("animated", []):
+        W, H = 1080, 1920
+        lay = ""
+        for l in a["layers"]:
+            x0, y0, x1, y1 = l["box"]
+            st = f'left:{x0 / W * 100:.3f}%;top:{y0 / H * 100:.3f}%;width:{(x1 - x0) / W * 100:.3f}%;height:{(y1 - y0) / H * 100:.3f}%'
+            src = f"../img/{c['slug']}/{l['src']}"
+            if "a-u" in l["anim"]:
+                lay += f'<img class="ar a-u-bot" src="{src}" alt="" style="{st}"><img class="ar a-u-top" src="{src}" alt="" style="{st}">'
+            else:
+                lay += f'<img class="ar {l["anim"]}" src="{src}" alt="" style="{st}">'
+        anim.append(f'<figure class="g third anim reveal"><img src="../img/{c["slug"]}/{a["bg"]}" alt="{e(c["client"] + " — " + a["alt"])}" width="1080" height="1920" loading="lazy">{lay}</figure>')
     for t, size in zip(items, c.get("layout", [])):
         t[3] = size
     gal = []
     for k, (f, w, h, size) in enumerate(items):
         src = f"../img/{c['slug']}/{f}"
         alt = f"{c['client']} — {c['title']}, peça {k + 1}"
-        gal.append(f'<figure class="g {size} reveal"><img src="{src}" alt="{e(alt)}" width="{w}" height="{h}" loading="lazy"></figure>')
-    return "".join(gal) or '<p class="pending">Imagens em breve.</p>'
+        vid = c.get("videos", {}).get(f)
+        if vid:
+            gal.append(f'<figure class="g {size} reveal"><video src="../img/{c['slug']}/{vid}" poster="{src}" width="{w}" height="{h}" autoplay muted loop playsinline aria-label="{e(alt)}"></video></figure>')
+        else:
+            gal.append(f'<figure class="g {size} reveal"><img src="{src}" alt="{e(alt)}" width="{w}" height="{h}" loading="lazy"></figure>')
+    return "".join(anim + gal) or '<p class="pending">Imagens em breve.</p>'
 
 
 def build_case(i, c):

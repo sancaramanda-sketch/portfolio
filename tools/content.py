@@ -101,7 +101,16 @@ CASES = [
         ],
     },
     {
-        "slug": "subway-somos-grandes-somos-brasil", "layout": ["full", "full", "half", "half", "half", "half"], "client": "Subway", "year": "2024",
+        "slug": "subway-somos-grandes-somos-brasil", "layout": ["full", "full", "half", "half", "half", "half"], "animated": [
+            {"bg": "kelvin/5954.webp", "alt": "3 manobras com Kelvin Hoefler", "layers": [
+                {"src": "kelvin/5954_Layer3.webp", "box": [710, -50, 1209, 324], "anim": "a-curve"},
+                {"src": "kelvin/5954_Layer9.webp", "box": [-520, 1694, 1439, 1863], "anim": "a-slide"}]},
+            {"bg": "kelvin/5955.webp", "alt": "Ollie: bater, chutar e pular", "layers": [
+                {"src": "kelvin/5955_Layer8.webp", "box": [-246, 76, 763, 411], "anim": "a-slide a-d1"},
+                {"src": "kelvin/5955_Layer10.webp", "box": [-353, 1694, 1606, 1863], "anim": "a-slide a-d2"}]},
+            {"bg": "kelvin/5961.webp", "alt": "Flip: bater, chutar e pular", "layers": [
+                {"src": "kelvin/5961_Layer6.webp", "box": [-275, 1336, 822, 1863], "anim": "a-u"}]},
+        ], "client": "Subway", "year": "2024",
         "title": "Somos Grandes. Somos Brasil.", "accent": "#B6F03C",
         "tags": ["Olimpíadas", "Social", "YouTube"],
         "body": [
@@ -154,3 +163,9 @@ CASES = [
         "draft": True,
     },
 ]
+
+# ordem de exibição dos trabalhos (definida pela Amanda em 14/12)
+ORDEM = ["petgrows-the-blur-of-joy", "subway-somos-grandes-somos-brasil", "heineken-o-futuro-e-retornavel",
+         "sazon-o-amor-esta-na-mesa", "sky-visual-id", "amex-viva-o-extraordinario",
+         "heineken-inside-the-star", "heineken-gostoso-demais", "subway-vira-footlong"]
+CASES = sorted(CASES, key=lambda c: ORDEM.index(c["slug"]))

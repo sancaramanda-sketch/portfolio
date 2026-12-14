@@ -54,7 +54,8 @@ def main(base):
         d = os.path.join(OUT, slug)
         os.makedirs(d, exist_ok=True)
         for f in os.listdir(d):
-            os.remove(os.path.join(d, f))
+            if os.path.isfile(os.path.join(d, f)):
+                os.remove(os.path.join(d, f))
         for n, rel in enumerate(files, 1):
             im = Image.open(os.path.join(base, rel))
             im = im.convert("RGBA" if im.mode in ("RGBA", "LA", "P") else "RGB")
