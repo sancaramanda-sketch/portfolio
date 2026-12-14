@@ -178,7 +178,7 @@ def classify(r, first):
     return "third"  # quadradas e verticais: 3 por linha
 
 
-def gallery_html(c, imgs):
+def gallery_items(c, imgs):
     items = []
     for k, f in enumerate(imgs):
         w, h = Image.open(os.path.join(IMG, c["slug"], f)).size
@@ -224,7 +224,7 @@ def gallery_html(c, imgs):
                 lay += f'<img class="ar a-u-bot" src="{src}" alt="" style="{st}"><img class="ar a-u-top" src="{src}" alt="" style="{st}">'
             else:
                 lay += f'<img class="ar {l["anim"]}" src="{src}" alt="" style="{st}">'
-        anim.append(f'<figure class="g third anim reveal"><img src="../img/{c["slug"]}/{a["bg"]}" alt="{e(c["client"] + " — " + a["alt"])}" width="1080" height="1920" loading="lazy">{lay}</figure>')
+        anim.append((f'<figure class="g third anim reveal"><img src="../img/{c["slug"]}/{a["bg"]}" alt="{e(c["client"] + " — " + a["alt"])}" width="1080" height="1920" loading="lazy">{lay}</figure>', 2))
     for t, size in zip(items, c.get("layout", [])):
         t[3] = size
     gal = []
@@ -233,19 +233,67 @@ def gallery_html(c, imgs):
         alt = f"{c['client']} — {c['title']}, peça {k + 1}"
         vid = c.get("videos", {}).get(f)
         if vid:
-            gal.append(f'<figure class="g {size} reveal"><video src="../img/{c['slug']}/{vid}" poster="{src}" width="{w}" height="{h}" autoplay muted loop playsinline aria-label="{e(alt)}"></video></figure>')
+            gal.append((f'<figure class="g {size} reveal"><video src="../img/{c['slug']}/{vid}" poster="{src}" width="{w}" height="{h}" autoplay muted loop playsinline aria-label="{e(alt)}"></video></figure>', SPAN[size]))
         else:
-            gal.append(f'<figure class="g {size} reveal"><img src="{src}" alt="{e(alt)}" width="{w}" height="{h}" loading="lazy"></figure>')
-    return "".join(anim + gal) or '<p class="pending">Imagens em breve.</p>'
+            gal.append((f'<figure class="g {size} reveal"><img src="{src}" alt="{e(alt)}" width="{w}" height="{h}" loading="lazy"></figure>', SPAN[size]))
+    return anim + gal
+
+
+SPAN = {"full": 6, "half": 3, "third": 2}
+
+
+def case_flow(c, imgs):
+    """Imagens primeiro, textos curtos intercalados entre as linhas da galeria."""
+    items = gallery_items(c, imgs)
+    # agrupa em linhas de 6 colunas
+    rows, cur, used = [], [], 0
+    for h, sp in items:
+        cur.append(h); used += sp
+        if used >= 6:
+            rows.append("".join(cur)); cur, used = [], 0
+    if cur:
+        rows.append("".join(cur))
+    texts = [f'<div class="g-text reveal"><p class="case-lead">{e(c["body"][0])}</p></div>']
+    for k, p in enumerate(c["body"][1:]):
+        texts.append(f'<div class="g-text reveal"><p>{e(p)}</p></div>')
+    if c["highlights"]:
+        hl = "".join(f"<li>{e(h)}</li>" for h in c["highlights"])
+        texts.append(f'<div class="g-text reveal"><ul class="highlights">{hl}</ul></div>')
+    if not rows:
+        return "".join(texts)
+    # 1ª linha de imagens, depois o lead; o resto dos textos espalhado entre as linhas seguintes
+    out = [rows[0], texts[0]]
+    rest_rows, rest_txt = rows[1:], texts[1:]
+    n, m = len(rest_txt), len(rest_rows)
+    after = {}
+    if m > n:
+        for k in range(n):
+            after.setdefault(max(0, (k + 1) * m // (n + 1) - 1), []).append(rest_txt[k])
+        leftover = []
+    else:
+        for k in range(m - 1):
+            after.setdefault(k, []).append(rest_txt[k])
+        leftover = rest_txt[max(0, m - 1):]
+    for ri, r in enumerate(rest_rows):
+        out.append(r)
+        out += after.get(ri, [])
+        if ri == m - 2:
+            out += leftover
+            leftover = []
+    out += leftover
+    # junta blocos de texto vizinhos num só
+    merged = []
+    for h in out:
+        if merged and h.startswith('<div class="g-text') and merged[-1].startswith('<div class="g-text'):
+            merged[-1] = merged[-1][:-len("</div>")] + h[h.index(">") + 1:]
+        else:
+            merged.append(h)
+    return "".join(merged)
 
 
 def build_case(i, c):
     nxt = CASES[(i + 1) % len(CASES)]
     imgs = images_for(c["slug"])
-    hl = ""
-    if c["highlights"]:
-        hl = '<ul class="highlights">' + "".join(f'<li class="reveal">{e(h)}</li>' for h in c["highlights"]) + "</ul>"
-    rest = "".join(f"<p>{e(p)}</p>" for p in c["body"][1:])
     tags = "".join(f'<span class="chip">{e(t)}</span>' for t in c["tags"])
     page = f"""
 <main id="conteudo" class="case" style="--accent:{c['accent']}">
@@ -255,11 +303,7 @@ def build_case(i, c):
     <h1 class="case-title display">{e(c['title'])}</h1>
     <p class="case-tags">{tags}</p>
   </section>
-  <section class="case-body">
-    <p class="case-lead reveal">{e(c['body'][0])}</p>
-    <div class="case-rest reveal">{rest}{hl}</div>
-  </section>
-  <section class="gallery">{gallery_html(c, imgs)}</section>
+  <section class="gallery">{case_flow(c, imgs)}</section>
   <a class="next" href="{nxt['slug']}.html" style="--accent:{nxt['accent']}">
     <span class="eyebrow">próximo projeto</span>
     <span class="next-title display">{e(nxt['title'])} →</span>
