@@ -8,7 +8,7 @@ SITE = {
     "intro": "Curto usar o rigor técnico para viabilizar ideias fora da curva — se entendo uma planta de hidráulica, aprovar uma campanha é fichinha, né? Sou apaixonada por futebol, cervejinha gelada, conversas leves e viciada em transformar grandes insights em realidade.",
     "location": "São Paulo – Rio de Janeiro, BR",
     "cta": "Vamos construir algo foda juntos?",
-    "email": "contato@amandasancar.com",
+    "email": "sancar.amanda@gmail.com",
     "instagram": "https://www.instagram.com/amanda_sancar/",
     "linkedin": "https://www.linkedin.com/in/amanda-sancar-22489a27b/",
     "url": "https://amandasancar.com",
