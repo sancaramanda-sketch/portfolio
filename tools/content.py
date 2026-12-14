@@ -165,7 +165,7 @@ CASES = [
 ]
 
 # ordem de exibição dos trabalhos (definida pela Amanda em 14/12)
-ORDEM = ["petgrows-the-blur-of-joy", "subway-somos-grandes-somos-brasil", "heineken-o-futuro-e-retornavel",
-         "sazon-o-amor-esta-na-mesa", "sky-visual-id", "amex-viva-o-extraordinario",
+ORDEM = ["petgrows-the-blur-of-joy", "subway-somos-grandes-somos-brasil", "sky-visual-id",
+         "sazon-o-amor-esta-na-mesa", "heineken-o-futuro-e-retornavel", "amex-viva-o-extraordinario",
          "heineken-inside-the-star", "heineken-gostoso-demais", "subway-vira-footlong"]
 CASES = sorted(CASES, key=lambda c: ORDEM.index(c["slug"]))
