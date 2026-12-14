@@ -117,7 +117,7 @@ def build_index():
                   for w, co, r, d in EXPERIENCE)
     about = "".join(f"<p>{e(p)}</p>" for p in ABOUT)
     facts = "".join(f'<li class="fact f{i % 5}">{e(f)}</li>' for i, f in enumerate(SITE["facts"]))
-    words = ["direção de arte", "campanhas", "identidade visual", "social", "OOH", "key visual", "conceito"]
+    words = ["Heineken", "Sazón", "SKY", "American Express", "Subway", "PetGrows", "Canon", "KAYAK", "Bimbo", "Nissin", "Hisamitsu"]
     marquee = "".join(f"<span>{e(w)}</span><i>✦</i>" for w in words)
     first, last = SITE["name"].split(" ", 1)
     letters = lambda w, o: "".join(f'<span class="ch" style="--i:{i + o}">{e(ch)}</span>' for i, ch in enumerate(w))
