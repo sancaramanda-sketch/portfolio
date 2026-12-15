@@ -74,7 +74,7 @@ CASES = [
             "Cada receita destacava os ingredientes que tornam o prato especial e a diversidade das histórias dentro da casa",
             "CTA recorrente levando o público da tela para a receita completa no link da bio",
         ],
-        "extra_first": True,  # parte do BBB 26 abre a página; o conteúdo antigo vem depois
+        "extra_first": False,  # True = parte do BBB 26 abre a página
         # BBB 26: imagens numeradas (05–35) na ordem que a Amanda mandou, com textos de apoio
         "extra": [
             ("txt", "Em 2026 a parceria voltou ainda mais forte: Sazón® esteve dentro da casa em provas, festas e ações que levaram o tempero da tela direto pra mesa de quem assistia."),
