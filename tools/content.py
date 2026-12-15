@@ -77,7 +77,6 @@ CASES = [
         "extra_first": True,  # parte do BBB 26 abre a página; o conteúdo antigo vem depois
         # BBB 26: imagens numeradas (05–35) na ordem que a Amanda mandou, com textos de apoio
         "extra": [
-            ("img", "bbb/05.webp", "full"),
             ("txt", "Em 2026 a parceria voltou ainda mais forte: Sazón® esteve dentro da casa em provas, festas e ações que levaram o tempero da tela direto pra mesa de quem assistia."),
             ("img", "bbb/06.webp", "full"),
             ("txt", "Na Prova do Anjo “Na Medida”, os participantes disputavam com uma panela gigante de Sazón® no centro do jogo. Enquanto isso, um QR Code na tela convidava o público a aproveitar a oferta na hora."),
