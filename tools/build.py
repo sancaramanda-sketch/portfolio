@@ -253,7 +253,8 @@ def case_flow(c, imgs):
             rows.append("".join(cur)); cur, used = [], 0
     if cur:
         rows.append("".join(cur))
-    texts = [f'<div class="g-text reveal"><p class="case-lead">{e(c["body"][0])}</p></div>']
+    lead_cls = "" if c.get("extra_first") else ' class="case-lead"'
+    texts = [f'<div class="g-text reveal"><p{lead_cls}>{e(c["body"][0])}</p></div>']
     for k, p in enumerate(c["body"][1:]):
         texts.append(f'<div class="g-text reveal"><p>{e(p)}</p></div>')
     if c["highlights"]:
@@ -291,6 +292,26 @@ def case_flow(c, imgs):
     return "".join(merged)
 
 
+def extra_flow(c):
+    """Bloco extra opcional (lista de ("img", arquivo, tamanho) / ("txt", texto)), na ordem dada."""
+    out = []
+    for k, it in enumerate(c.get("extra", [])):
+        if it[0] == "txt":
+            first = c.get("extra_first") and not any(x.startswith('<div class="g-text') for x in out)
+            cls = ' class="case-lead"' if first else ""
+            h = f'<div class="g-text reveal"><p{cls}>{e(it[1])}</p></div>'
+            if out and out[-1].startswith('<div class="g-text'):
+                out[-1] = out[-1][:-len("</div>")] + h[h.index(">") + 1:]
+            else:
+                out.append(h)
+        else:
+            f, size = it[1], it[2]
+            w, h = Image.open(os.path.join(IMG, c["slug"], f)).size
+            alt = f"{c['client']} — BBB 26, imagem {k + 1}"
+            out.append(f'<figure class="g {size} reveal"><img src="../img/{c["slug"]}/{f}" alt="{e(alt)}" width="{w}" height="{h}" loading="lazy"></figure>')
+    return "".join(out)
+
+
 def build_case(i, c):
     nxt = CASES[(i + 1) % len(CASES)]
     imgs = images_for(c["slug"])
@@ -303,7 +324,7 @@ def build_case(i, c):
     <h1 class="case-title display">{e(c['title'])}</h1>
     <p class="case-tags">{tags}</p>
   </section>
-  <section class="gallery">{case_flow(c, imgs)}</section>
+  <section class="gallery">{(extra_flow(c) + case_flow(c, imgs)) if c.get("extra_first") else (case_flow(c, imgs) + extra_flow(c))}</section>
   <a class="next" href="{nxt['slug']}.html" style="--accent:{nxt['accent']}">
     <span class="eyebrow">próximo projeto</span>
     <span class="next-title display">{e(nxt['title'])} →</span>
