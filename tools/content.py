@@ -286,7 +286,7 @@ PESSOAIS.append({
         ("html", CLOCK),
         ("img", "p/relogio-1.webp", "half"), ("img", "p/relogio-2.webp", "half"),
         ("img", "p/relogio-3.webp", "half"), ("img", "p/relogio-4.webp", "half"),
-        ("txt", "Na rua, as peças ocupam os relógios digitais da cidade e aparecem no caminho de quem está com fome."),
+        ("txt", "Na rua, as peças ocupam os relógios digitais da cidade e aparecem às 3 da manhã, a hora mais assustadora da noite, no caminho de quem está com fome."),
         ("txt", "Ideia criada pelo Grupo 04: Amanda Sancar, Jusciane Rocha, Leticia Leal, Rafael Araújo e Raphaela Passamai."),
     ],
 })
