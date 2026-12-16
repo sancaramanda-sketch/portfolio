@@ -28,6 +28,8 @@ def images_for(slug):
 def head(title, desc, depth=0, og_img=None, body_class=""):
     p = "../" * depth
     og = f'<meta property="og:image" content="{SITE["url"]}/{og_img}">' if og_img else ""
+    if og_img == "og.png":
+        og += '<meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary">'
     return f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -181,7 +183,7 @@ def build_index():
 """
     desc = f"{SITE['name']} — {SITE['role']}. {SITE['tagline'].capitalize()}. Portfólio de direção de arte."
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
-        f.write(head(f"{SITE['name']} — {SITE['role']}", desc, 0, "img/amanda.jpg", "home") + body + footer(0))
+        f.write(head(f"{SITE['name']} — {SITE['role']}", desc, 0, "og.png", "home") + body + footer(0))
 
 
 def classify(r, first):
@@ -370,7 +372,7 @@ def build_case(i, c, group=None, anchor="trabalho"):
 def main():
     os.makedirs(os.path.join(OUT, "trabalhos"), exist_ok=True)
     os.makedirs(IMG, exist_ok=True)
-    for name in ("style.css", "main.js", "favicon.svg"):
+    for name in ("style.css", "main.js", "favicon.svg", "og.png"):
         shutil.copy(os.path.join(HERE, "assets", name), os.path.join(OUT, name))
     with open(os.path.join(OUT, "CNAME"), "w") as f:
         f.write("amandasancar.com\n")
