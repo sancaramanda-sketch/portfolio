@@ -172,7 +172,7 @@ CASES = [
     {
         "slug": "heineken-gostoso-demais", "client": "Heineken", "year": "2024", "cover": "capas/heineken-gostoso-demais.webp",
         "title": "Gostoso Demais", "accent": "#FF8A3D",
-        "tags": ["Festivais", "Ilustração", "Conscientização"],
+        "tags": ["Projeto pessoal", "Festivais", "Ilustração", "Conscientização"],
         "body": [
             "Festival é lugar de curtição, não de assédio. Para os eventos da Heineken, criamos uma campanha de conscientização que fala com o público na língua do rolê: leve, direta e sem sermão.",
             "A linha \"Gostoso demais\" vira o jogo ao ligar a expressão a atitudes de cuidado: denunciar o assediador, praticar sororidade, ser rede de apoio. Já a série de ilustrações traz personagens com pegada retrô e frases de impacto como \"Não estraga o rolê delas\" e \"Festival não é bagunça e assédio é crime\".",
@@ -198,5 +198,68 @@ CASES = [
 # ordem de exibição dos trabalhos (definida pela Amanda em 14/12)
 ORDEM = ["petgrows-the-blur-of-joy", "subway-somos-grandes-somos-brasil", "sky-visual-id",
          "sazon-o-amor-esta-na-mesa", "heineken-o-futuro-e-retornavel", "amex-viva-o-extraordinario",
-         "heineken-inside-the-star", "heineken-gostoso-demais", "subway-vira-footlong"]
-CASES = sorted(CASES, key=lambda c: ORDEM.index(c["slug"]))
+         "heineken-inside-the-star", "subway-vira-footlong"]
+# trabalhos que ficam em Projetos Pessoais (saem da lista de Trabalhos)
+MOVER_PESSOAIS = ["heineken-gostoso-demais"]
+_mover = [c for c in CASES if c["slug"] in MOVER_PESSOAIS]
+CASES = sorted([c for c in CASES if c["slug"] not in MOVER_PESSOAIS], key=lambda c: ORDEM.index(c["slug"]))
+
+
+# ---- Projetos pessoais (seção própria na home, mesmas páginas de trabalho) ----
+PESSOAIS = [
+    {
+        "slug": "wendys-overcooked-cup", "client": "Wendy's", "year": "2026",
+        "cover": "capas/wendys-overcooked-cup.webp",
+        "title": "Wendy's Overcooked! Cup", "accent": "#E2203B",
+        "tags": ["Projeto pessoal", "Redhook School", "Games", "Geração Z"],
+        "only_extra": True, "alt_label": "Wendy's Overcooked! Cup",
+        "body": [
+            "E se, em vez de pedir atenção, a Wendy's criasse algo que a Geração Z quisesse jogar? Uma competição dentro de Overcooked! onde preparar hambúrgueres frescos é a missão e derrotar os congelados é o objetivo.",
+        ],
+        "highlights": [],
+        "extra": [
+            ("video", "p/kv.mp4", "full", "p/kv-poster.webp"),
+            ("lead", "Um exercício criativo do curso da Redhook School, com uma pergunta simples: como fazer a Geração Z prestar atenção numa marca de fast-food?"),
+            ("txt", "A Geração Z odeia publicidade tradicional: 82% pulam anúncios em vídeos sociais assim que podem. O desafio era fazer esse público prestar atenção no grande diferencial da Wendy's: carne fresca, nunca congelada."),
+            ("img", "p/82.webp", "full"),
+            ("txt", "Essa geração não quer assistir a anúncios. Quer jogar, competir e dividir o caos com os amigos. Overcooked! provou isso: mais de 100 milhões de jogadores transformaram uma cozinha em pura bagunça cooperativa."),
+            ("img", "p/pergunta.webp", "full"),
+            ("txt", "A ideia: a cozinha da Wendy's vira arena dentro do jogo. No modo Versus, duplas e times de até quatro jogadores disputam quem prepara e serve mais pedidos contra o relógio. Os hambúrgueres são quadrados, os pedidos saem do cardápio e tem até uma personagem inspirada na Wendy's."),
+            ("txt", "A missão é acabar com os hambúrgueres congelados. No meio da correria, só um ingrediente vale ponto: carne fresca, nunca congelada. Usar carne congelada tira pontos do time."),
+            ("video", "p/gameplay.mp4", "full", "p/gameplay-poster.webp"),
+            ("txt", "Tudo começa nas classificatórias e termina numa grande final ao vivo, narrada por streamers e criadores de conteúdo, levando a verdade da marca pra onde essa geração realmente está."),
+            ("img", "p/final.webp", "full"),
+            ("txt", "Projeto criado para um exercício do curso da Redhook School (Aula 04), em grupo com Jéssica Falcão e Dhussan Gabriel. O briefing pedia uma ideia em formato livre para contar ao público jovem, de 18 a 34 anos, que a Wendy's usa carne fresca e nunca congelada, com um tom irreverente e bem-humorado."),
+        ],
+    },
+]
+PESSOAIS += _mover  # Wendy's primeiro, depois Gostoso Demais
+
+ANIM = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@1,62..125,600;1,62..125,900&amp;family=Permanent+Marker&amp;display=swap"><div class="ph-anim" role="img" aria-label="KV animado: Mil laricas. Uma Hut. com adesivos de momentos de larica"><div class="tick top"><span>MIL LARICAS · UMA HUT · MIL LARICAS · UMA HUT · MIL LARICAS · UMA HUT · MIL LARICAS · UMA HUT · MIL LARICAS · UMA HUT · MIL LARICAS · UMA HUT · MIL LARICAS · UMA HUT · MIL LARICAS · UMA HUT · MIL LARICAS · UMA HUT · MIL LARICAS · UMA HUT · MIL LARICAS · UMA HUT · MIL LARICAS · UMA HUT · MIL LARICAS · UMA HUT · MIL LARICAS · UMA HUT · MIL LARICAS · UMA HUT · MIL LARICAS · UMA HUT · </span></div><div class="foto"><img src="../img/pizza-hut-mil-laricas/p/foto.webp" alt="" loading="lazy"></div><p class="hl"><span>Mil</span><span>Laricas.</span></p><p class="uma">UMA HUT.</p><p class="sub">A forma certa de laricar é a sua</p><span class="stk s1">larica de madrugada</span><span class="stk s2">larica de domingo</span><span class="stk s3">larica de segunda</span><span class="stk s4">larica pós-jogo</span><div class="tick bot"></div></div>'
+
+PESSOAIS.append({
+    "slug": "pizza-hut-mil-laricas", "client": "Pizza Hut", "year": "2026",
+    "cover": "capas/pizza-hut-mil-laricas.webp",
+    "title": "Mil laricas. Uma Hut.", "accent": "#D02818",
+    "tags": ["Projeto pessoal", "Redhook School", "KV", "Guia de marca"],
+    "only_extra": True, "alt_label": "Pizza Hut, Mil laricas. Uma Hut.",
+    "body": [
+        "Larica tem mil formas, mil horários e mil vontades. E a Hut é o único lugar onde todas elas chegam. Um KV para a Pizza Hut, com guia visual e desdobramentos para todos os formatos.",
+    ],
+    "highlights": [],
+    "extra": [
+        ("html", ANIM),
+        ("lead", "Um exercício do curso da Redhook School: criar o KV de uma campanha para a Pizza Hut. Larica tem mil formas, mil horários e mil vontades, e a Hut é o único lugar onde todas elas chegam."),
+        ("txt", "A assinatura “Mil laricas. Uma Hut.” junta todas essas vontades numa marca só. E o subtítulo devolve a decisão pra quem está com fome: não existe jeito errado de laricar, existe o seu."),
+        ("img", "p/kv.webp", "full"),
+        ("txt", "Os adesivos são a voz de cada pessoa dentro de uma Hut só: larica de madrugada, de domingo, de segunda, pós-jogo. Escritos à mão, tortinhos, colados por cima da foto, como quem marca o próprio momento."),
+        ("img", "p/guia-1.webp", "full"),
+        ("txt", "Para dar unidade à campanha, montei um guia do KV. A paleta foi tirada das próprias imagens de referência (vermelho forno, vermelho brasa, amarelo queijo, preto borda, creme massa e kraft caixa), com proporção de uso e contraste checado para leitura."),
+        ("img", "p/guia-2.webp", "full"),
+        ("txt", "Na tipografia, Archivo 900 itálico condensado nos títulos e Permanent Marker só nos adesivos. O sistema se completa com meio-tom, faixa diagonal, sombra seca e foto com moldura levemente inclinada. Também tem regras de copy: nunca preço nem promoção no KV."),
+        ("row", [("p/feed.webp", "Feed 4:5"), ("p/stories.webp", "Stories 9:16"), ("p/quadrado.webp", "Feed 1:1"), ("p/mobiliario.webp", "Mobiliário urbano")]),
+        ("txt", "Depois, o KV se desdobra para todos os formatos: feed, stories, post quadrado, mobiliário urbano e painel, sempre com a assinatura e uma imagem forte, para ser lido em 3 segundos na rua."),
+        ("img", "p/painel.webp", "full"),
+        ("txt", "Projeto criado para um exercício do curso da Redhook School."),
+    ],
+})

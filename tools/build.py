@@ -7,7 +7,7 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from content import SITE, ABOUT, EXPERIENCE, CASES  # noqa: E402
+from content import SITE, ABOUT, EXPERIENCE, CASES, PESSOAIS  # noqa: E402
 
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "site")
@@ -52,6 +52,7 @@ def head(title, desc, depth=0, og_img=None, body_class=""):
   <a class="nav-mark" href="{p}index.html">amanda sancar<span>.</span></a>
   <nav class="nav-links">
     <a href="{p}index.html#trabalho">trabalhos</a>
+    <a href="{p}index.html#pessoais">pessoais</a>
     <a href="{p}index.html#sobre">sobre</a>
     <a class="nav-cta" href="{p}index.html#contato">bora conversar</a>
   </nav>
@@ -88,9 +89,9 @@ BADGE = """<svg class="badge" viewBox="0 0 200 200" aria-hidden="true">
 </svg>"""
 
 
-def build_index():
+def rows_html(cases):
     rows = []
-    for n, c in enumerate(CASES, 1):
+    for n, c in enumerate(cases, 1):
         imgs = images_for(c["slug"])
         cf = c.get("cover", imgs[0] if imgs else None)
         cover, shape = "", ""
@@ -112,6 +113,19 @@ def build_index():
         </span>
       </a>
     </li>""")
+    return "".join(rows)
+
+
+def build_index():
+    rows = [rows_html(CASES)]
+    pessoais = f"""
+  <section id="pessoais" class="work work-personal">
+    <div class="section-head"><h2 class="display">Projetos Pessoais</h2>
+      <p>Ideias, estudos e exercícios criativos fora do dia a dia de agência.</p></div>
+    <ul class="rows">{rows_html(PESSOAIS)}
+    </ul>
+  </section>
+""" if PESSOAIS else ""
     exp = "".join(f"""
       <li class="reveal"><span class="exp-when">{e(w)}</span><span class="exp-where"><b>{e(co)}</b><br>{e(r)}</span><span class="exp-what">{e(d)}</span></li>"""
                   for w, co, r, d in EXPERIENCE)
@@ -146,7 +160,7 @@ def build_index():
     <ul class="rows">{''.join(rows)}
     </ul>
   </section>
-
+{pessoais}
   <section id="sobre" class="about">
     <div class="about-grid">
       <figure class="about-photo reveal"><img src="img/amanda.jpg" alt="Amanda Sancar trabalhando" loading="lazy"><figcaption class="fact f0">{e(SITE['role'])}</figcaption></figure>
@@ -296,35 +310,50 @@ def extra_flow(c):
     """Bloco extra opcional (lista de ("img", arquivo, tamanho) / ("txt", texto)), na ordem dada."""
     out = []
     for k, it in enumerate(c.get("extra", [])):
-        if it[0] == "txt":
-            first = c.get("extra_first") and not any(x.startswith('<div class="g-text') for x in out)
+        if it[0] in ("txt", "lead"):
+            first = it[0] == "lead" or (c.get("extra_first") and not any(x.startswith('<div class="g-text') for x in out))
             cls = ' class="case-lead"' if first else ""
             h = f'<div class="g-text reveal"><p{cls}>{e(it[1])}</p></div>'
             if out and out[-1].startswith('<div class="g-text'):
                 out[-1] = out[-1][:-len("</div>")] + h[h.index(">") + 1:]
             else:
                 out.append(h)
+        elif it[0] == "html":
+            out.append(f'<figure class="g full reveal">{it[1]}</figure>')
+        elif it[0] == "row":
+            # peças lado a lado com a mesma altura (largura proporcional ao formato)
+            figs = ""
+            for f, label in it[1]:
+                w, h = Image.open(os.path.join(IMG, c["slug"], f)).size
+                figs += f'<figure style="flex:{w / h:.4f}"><img src="../img/{c["slug"]}/{f}" alt="{e(c.get("alt_label", c["title"]))}, {e(label)}" width="{w}" height="{h}" loading="lazy"><figcaption>{e(label)}</figcaption></figure>'
+            out.append(f'<div class="g full g-row reveal">{figs}</div>')
+        elif it[0] == "video":
+            f, size, poster = it[1], it[2], it[3]
+            w, h = Image.open(os.path.join(IMG, c["slug"], poster)).size
+            src = f"../img/{c['slug']}"
+            out.append(f'<figure class="g {size} reveal"><video src="{src}/{f}" poster="{src}/{poster}" width="{w}" height="{h}" autoplay muted loop playsinline aria-label="{e(c.get("alt_label", c["title"]))}, vídeo"></video></figure>')
         else:
             f, size = it[1], it[2]
             w, h = Image.open(os.path.join(IMG, c["slug"], f)).size
-            alt = f"{c['client']} — BBB 26, imagem {k + 1}"
+            alt = f"{c.get('alt_label', c['client'] + ' — BBB 26')}, imagem {k + 1}"
             out.append(f'<figure class="g {size} reveal"><img src="../img/{c["slug"]}/{f}" alt="{e(alt)}" width="{w}" height="{h}" loading="lazy"></figure>')
     return "".join(out)
 
 
-def build_case(i, c):
-    nxt = CASES[(i + 1) % len(CASES)]
+def build_case(i, c, group=None, anchor="trabalho"):
+    group = group or CASES
+    nxt = group[(i + 1) % len(group)] if len(group) > 1 else CASES[0]
     imgs = images_for(c["slug"])
     tags = "".join(f'<span class="chip">{e(t)}</span>' for t in c["tags"])
     page = f"""
 <main id="conteudo" class="case" style="--accent:{c['accent']}">
   <section class="case-hero" id="top">
-    <a class="back pill" href="../index.html#trabalho">← todos os projetos</a>
+    <a class="back pill" href="../index.html#{anchor}">← todos os projetos</a>
     <p class="case-client"><span class="chip chip-accent">{e(c['client'])}</span> <span class="chip">{e(c['year'])}</span></p>
     <h1 class="case-title display">{e(c['title'])}</h1>
     <p class="case-tags">{tags}</p>
   </section>
-  <section class="gallery">{(extra_flow(c) + case_flow(c, imgs)) if c.get("extra_first") else (case_flow(c, imgs) + extra_flow(c))}</section>
+  <section class="gallery">{extra_flow(c) if c.get("only_extra") else (extra_flow(c) + case_flow(c, imgs)) if c.get("extra_first") else (case_flow(c, imgs) + extra_flow(c))}</section>
   <a class="next" href="{nxt['slug']}.html" style="--accent:{nxt['accent']}">
     <span class="eyebrow">próximo projeto</span>
     <span class="next-title display">{e(nxt['title'])} →</span>
@@ -332,7 +361,7 @@ def build_case(i, c):
   </a>
 </main>
 """
-    og = f"img/{c['slug']}/{imgs[0]}" if imgs else "img/amanda.jpg"
+    og = f"img/{c['slug']}/{imgs[0]}" if imgs else (f"img/{c['cover']}" if "/" in c.get("cover", "") else "img/amanda.jpg")
     with open(os.path.join(OUT, "trabalhos", c["slug"] + ".html"), "w", encoding="utf-8") as f:
         f.write(head(f"{c['title']} — {c['client']} | {SITE['name']}", c["body"][0][:155], 1, og, "case-page") + page + footer(1))
 
@@ -348,6 +377,8 @@ def main():
     build_index()
     for i, c in enumerate(CASES):
         build_case(i, c)
+    for i, c in enumerate(PESSOAIS):
+        build_case(i, c, PESSOAIS, "pessoais")
     print("ok:", OUT, {c["slug"]: len(images_for(c["slug"])) for c in CASES})
 
 

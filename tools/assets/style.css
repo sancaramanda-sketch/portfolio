@@ -210,3 +210,49 @@ img,video{display:block;max-width:100%}
 .gallery .g-text .case-lead{font-size:clamp(21px,2vw,30px);line-height:1.35;font-weight:500;color:var(--ink)}
 .gallery .g-text .highlights{margin:0}
 .gallery .g-text > * + *{margin-top:1.2em}
+
+/* ---- linha de formatos (mesma altura) ---- */
+.gallery .g-row{display:flex;gap:clamp(8px,1.2vw,16px);align-items:flex-start}
+.gallery .g-row figure{margin:0;min-width:0}
+.gallery .g-row img{width:100%;height:auto;display:block;border-radius:12px}
+.gallery .g-row figcaption{font-size:13px;color:var(--muted,#6b6870);margin-top:8px}
+@media (max-width:700px){.gallery .g-row{flex-wrap:wrap}.gallery .g-row figure{flex:1 1 40%!important}}
+
+/* ---- Pizza Hut: KV animado em HTML/CSS ---- */
+.ph-anim{--forno:#D02818;--brasa:#8F1512;--queijo:#F0C72D;--borda:#2B100E;--massa:#EFDDBA;--kraft:#D99A62;
+  container-type:inline-size;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:16px;
+  background:radial-gradient(rgba(43,16,14,.22) 18%,transparent 20%) 0 0/1.1cqw 1.1cqw,radial-gradient(ellipse at 70% 40%,var(--forno),var(--brasa) 95%);
+  font-family:"Archivo",sans-serif;color:var(--massa)}
+.ph-anim .tick{position:absolute;left:0;right:0;height:5.2cqw;display:flex;align-items:center;overflow:hidden;white-space:nowrap}
+.ph-anim .tick.top{top:0;background:var(--borda);transform:translateZ(0)}
+.ph-anim .tick.top span{display:inline-block;padding-left:2cqw;font-weight:900;font-style:italic;font-stretch:70%;font-size:2.6cqw;color:var(--queijo);letter-spacing:.02em;animation:phTick 16s linear infinite}
+.ph-anim .tick.bot{bottom:0;height:2.4cqw;background:repeating-linear-gradient(-45deg,var(--queijo) 0 1.4cqw,var(--borda) 1.4cqw 2.8cqw);background-size:3.96cqw 100%;animation:phStripe 1.2s linear infinite}
+@keyframes phTick{to{transform:translateX(-50%)}}
+@keyframes phStripe{to{background-position:3.96cqw 0}}
+.ph-anim .hl{position:absolute;left:5.5cqw;top:10cqw;margin:0;font-weight:900;font-style:italic;font-stretch:70%;text-transform:uppercase;
+  font-size:10.8cqw;line-height:.86;letter-spacing:-.01em;color:var(--queijo);text-shadow:.7cqw .7cqw 0 var(--borda)}
+.ph-anim .hl span{display:block;animation:phSlam 6s cubic-bezier(.2,1.4,.4,1) infinite both}
+.ph-anim .hl span+span{animation-delay:.12s}
+@keyframes phSlam{0%{transform:translateX(-8cqw) skewX(-8deg);opacity:0}8%,92%{transform:none;opacity:1}100%{opacity:0}}
+.ph-anim .uma{position:absolute;left:5.5cqw;top:33cqw;margin:0;padding:.6cqw 2cqw;background:var(--borda);color:var(--massa);
+  font-weight:900;font-style:italic;font-stretch:70%;font-size:7.4cqw;line-height:1;transform:rotate(-2deg);box-shadow:.9cqw .9cqw 0 var(--queijo);
+  animation:phPop 6s ease-out infinite both;animation-delay:.5s}
+.ph-anim .sub{position:absolute;left:5.6cqw;top:45.5cqw;margin:0;font-weight:600;font-style:italic;font-size:2.3cqw;color:var(--massa);
+  animation:phFade 6s ease-out infinite both;animation-delay:.9s}
+.ph-anim .foto{position:absolute;right:4.5cqw;top:9.5cqw;width:48cqw;border:.6cqw solid var(--massa);border-radius:.4cqw;transform:rotate(-2deg);
+  box-shadow:1.1cqw 1.1cqw 0 var(--borda);overflow:hidden;animation:phFoto 6s ease-in-out infinite}
+.ph-anim .foto img{display:block;width:100%;height:auto;animation:phZoom 6s ease-in-out infinite;transform-origin:70% 30%}
+@keyframes phFoto{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(-1deg) translateY(-.4cqw)}}
+@keyframes phZoom{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.ph-anim .stk{position:absolute;padding:.7cqw 1.4cqw;font-family:"Permanent Marker",cursive;font-size:1.9cqw;line-height:1;color:var(--borda);
+  border:.32cqw solid var(--borda);border-radius:.4cqw;box-shadow:.5cqw .5cqw 0 var(--borda);white-space:nowrap;opacity:0;
+  animation:phStk 6s cubic-bezier(.2,1.6,.4,1) infinite both}
+.ph-anim .s1{right:38cqw;top:12cqw;background:var(--queijo);--r:-6deg;animation-delay:1.2s}
+.ph-anim .s2{right:3cqw;top:6.5cqw;background:var(--massa);--r:5deg;animation-delay:1.6s}
+.ph-anim .s3{right:36cqw;top:43cqw;background:var(--kraft);--r:4deg;animation-delay:2s}
+.ph-anim .s4{right:7cqw;top:44.5cqw;background:var(--queijo);--r:-5deg;animation-delay:2.4s}
+@keyframes phStk{0%{opacity:0;transform:scale(.2) rotate(calc(var(--r) - 20deg))}6%{opacity:1;transform:scale(1) rotate(var(--r))}
+  50%{transform:scale(1) rotate(calc(var(--r) + 2deg))}60%,85%{opacity:1;transform:scale(1) rotate(var(--r))}92%,100%{opacity:0;transform:scale(.9) rotate(var(--r))}}
+@keyframes phPop{0%{opacity:0;transform:rotate(-2deg) scale(.6)}8%,92%{opacity:1;transform:rotate(-2deg) scale(1)}100%{opacity:0}}
+@keyframes phFade{0%{opacity:0}10%,92%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.ph-anim *{animation:none!important;opacity:1!important}}
