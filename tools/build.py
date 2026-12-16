@@ -54,7 +54,7 @@ def head(title, desc, depth=0, og_img=None, body_class=""):
   <a class="nav-mark" href="{p}index.html">amanda sancar<span>.</span></a>
   <nav class="nav-links">
     <a href="{p}index.html#trabalho">trabalhos</a>
-    <a href="{p}index.html#pessoais">pessoais</a>
+    <a href="{p}index.html#pessoais">projetos pessoais</a>
     <a href="{p}index.html#sobre">sobre</a>
     <a class="nav-cta" href="{p}index.html#contato">bora conversar</a>
   </nav>
