@@ -326,7 +326,8 @@ def extra_flow(c):
             for f, label in it[1]:
                 w, h = Image.open(os.path.join(IMG, c["slug"], f)).size
                 figs += f'<figure style="flex:{w / h:.4f}"><img src="../img/{c["slug"]}/{f}" alt="{e(c.get("alt_label", c["title"]))}, {e(label)}" width="{w}" height="{h}" loading="lazy"><figcaption>{e(label)}</figcaption></figure>'
-            out.append(f'<div class="g full g-row reveal">{figs}</div>')
+            extra_cls = (" " + it[2]) if len(it) > 2 else ""
+            out.append(f'<div class="g full g-row{extra_cls} reveal">{figs}</div>')
         elif it[0] == "video":
             f, size, poster = it[1], it[2], it[3]
             w, h = Image.open(os.path.join(IMG, c["slug"], poster)).size

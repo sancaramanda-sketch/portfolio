@@ -256,3 +256,43 @@ img,video{display:block;max-width:100%}
 @keyframes phPop{0%{opacity:0;transform:rotate(-2deg) scale(.6)}8%,92%{opacity:1;transform:rotate(-2deg) scale(1)}100%{opacity:0}}
 @keyframes phFade{0%{opacity:0}10%,92%{opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.ph-anim *{animation:none!important;opacity:1!important}}
+
+/* ---- Piraquê: relógio de rua trocando as peças ---- */
+.pq-clock{position:relative;aspect-ratio:2048/1441;overflow:hidden;border-radius:16px;background:#cfd8e0}
+.pq-clock img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:pqSwap 12s infinite}
+.pq-clock img:nth-child(1){animation-delay:0s}
+.pq-clock img:nth-child(2){animation-delay:3s}
+.pq-clock img:nth-child(3){animation-delay:6s}
+.pq-clock img:nth-child(4){animation-delay:9s}
+@keyframes pqSwap{0%{opacity:0}2%{opacity:1}3%{opacity:.35}4%,25%{opacity:1}28%,100%{opacity:0}}
+.pq-clock img:first-child{opacity:1;animation-name:pqSwapFirst}
+@keyframes pqSwapFirst{0%,25%{opacity:1}28%,97%{opacity:0}100%{opacity:1}}
+/* raios piscando nos cartazes */
+.pq-storm figure img{animation:pqBolt 7s infinite}
+.pq-storm figure:nth-child(2) img{animation-delay:1.7s}
+.pq-storm figure:nth-child(3) img{animation-delay:3.4s}
+.pq-storm figure:nth-child(4) img{animation-delay:5.1s}
+@keyframes pqBolt{0%,90%,100%{filter:none}91%{filter:brightness(1.9) contrast(1.1)}92%{filter:none}93.5%{filter:brightness(1.5)}95%{filter:none}}
+@media (prefers-reduced-motion:reduce){.pq-clock img{animation:none!important}.pq-clock img:first-child{opacity:1}.pq-storm figure img{animation:none!important}}
+
+/* ---- Piraquê: slide "Sepultando a fome." com biscoitos quebrando ---- */
+.pq-cookies{container-type:inline-size;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:16px;background:#fff}
+.pq-cookies h3{position:absolute;inset:0;display:grid;place-items:center;margin:0;font-family:"Roboto Mono",ui-monospace,monospace;font-weight:700;
+  font-size:4.6cqw;letter-spacing:-.02em;color:#1A5632}
+.pq-cookies h3 span{background:#1A5632;color:#fff;padding:.4cqw 1.4cqw;animation:pqType 7s steps(18) infinite}
+@keyframes pqType{0%{clip-path:inset(0 100% 0 0);opacity:1}35%,90%{clip-path:inset(0 0 0 0);opacity:1}100%{clip-path:inset(0 0 0 0);opacity:0}}
+.pq-cookies .ck{position:absolute;width:var(--w);aspect-ratio:571/700;--r:0deg}
+.pq-cookies .ck i{position:absolute;inset:0;background:url(img/piraque-sepultando-a-fome/p/cookie.webp) no-repeat center/200% 100%}
+.pq-cookies .ck i:first-child{background-position:left center;right:50%;animation:pqL 3.6s ease-in-out infinite}
+.pq-cookies .ck i:last-child{background-position:right center;left:50%;animation:pqR 3.6s ease-in-out infinite}
+.pq-cookies .ck{animation:pqFloat 6s ease-in-out infinite;transform:rotate(var(--r))}
+.pq-cookies .c1{--w:17cqw;left:3cqw;top:-2cqw;--r:-12deg}
+.pq-cookies .c2{--w:22cqw;right:-3cqw;top:-6cqw;--r:18deg;animation-delay:-2s}
+.pq-cookies .c3{--w:15cqw;left:57cqw;bottom:-5cqw;--r:-6deg;animation-delay:-4s}
+.pq-cookies .c2 i{animation-delay:-1.2s}.pq-cookies .c3 i{animation-delay:-2.4s}
+@keyframes pqFloat{0%,100%{transform:rotate(var(--r)) translateY(0)}50%{transform:rotate(calc(var(--r) + 6deg)) translateY(1.6cqw)}}
+@keyframes pqL{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(-1.6cqw) rotate(-8deg)}}
+@keyframes pqR{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(1.6cqw) rotate(8deg)}}
+.pq-cookies b{position:absolute;width:.55cqw;height:.45cqw;border-radius:40%;background:#8a5a2b;top:-2cqw;animation:pqCrumb 4s linear infinite}
+@keyframes pqCrumb{to{transform:translateY(60cqw) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.pq-cookies *{animation:none!important}}

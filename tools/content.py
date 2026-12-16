@@ -263,3 +263,30 @@ PESSOAIS.append({
         ("txt", "Projeto criado para um exercício do curso da Redhook School."),
     ],
 })
+
+CLOCK = '<div class="pq-clock" role="img" aria-label="Relógio digital de rua trocando entre as quatro peças da campanha"><img src="../img/piraque-sepultando-a-fome/p/relogio-1.webp" alt="" loading="lazy"><img src="../img/piraque-sepultando-a-fome/p/relogio-2.webp" alt="" loading="lazy"><img src="../img/piraque-sepultando-a-fome/p/relogio-3.webp" alt="" loading="lazy"><img src="../img/piraque-sepultando-a-fome/p/relogio-4.webp" alt="" loading="lazy"></div>'
+
+COOKIES = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@700&amp;display=swap"><div class="pq-cookies" role="img" aria-label="Sepultando a fome. Biscoitos se partindo"><b style="left:24.7cqw;animation-delay:-0.41s;animation-duration:4.19s"></b><b style="left:16.9cqw;animation-delay:-0.27s;animation-duration:4.20s"></b><b style="left:90.1cqw;animation-delay:-3.20s;animation-duration:5.30s"></b><b style="left:23.3cqw;animation-delay:-2.15s;animation-duration:3.83s"></b><b style="left:18.6cqw;animation-delay:-0.42s;animation-duration:3.64s"></b><b style="left:91.0cqw;animation-delay:-3.32s;animation-duration:5.42s"></b><b style="left:78.8cqw;animation-delay:-0.77s;animation-duration:3.93s"></b><b style="left:62.2cqw;animation-delay:-2.93s;animation-duration:5.56s"></b><b style="left:86.5cqw;animation-delay:-0.35s;animation-duration:4.82s"></b><b style="left:66.5cqw;animation-delay:-2.02s;animation-duration:3.53s"></b><b style="left:47.5cqw;animation-delay:-0.36s;animation-duration:5.80s"></b><b style="left:85.1cqw;animation-delay:-2.19s;animation-duration:3.90s"></b><b style="left:89.3cqw;animation-delay:-2.29s;animation-duration:5.65s"></b><b style="left:83.4cqw;animation-delay:-2.03s;animation-duration:4.24s"></b><b style="left:59.5cqw;animation-delay:-1.72s;animation-duration:3.48s"></b><b style="left:31.3cqw;animation-delay:-3.25s;animation-duration:3.13s"></b><b style="left:6.4cqw;animation-delay:-2.51s;animation-duration:3.84s"></b><b style="left:53.3cqw;animation-delay:-1.88s;animation-duration:4.03s"></b><b style="left:97.7cqw;animation-delay:-0.78s;animation-duration:4.24s"></b><b style="left:21.5cqw;animation-delay:-2.53s;animation-duration:3.83s"></b><b style="left:36.2cqw;animation-delay:-2.99s;animation-duration:3.96s"></b><b style="left:55.6cqw;animation-delay:-3.62s;animation-duration:3.30s"></b><div class="ck c1"><i></i><i></i></div><div class="ck c2"><i></i><i></i></div><div class="ck c3"><i></i><i></i></div><h3><span>Sepultando a fome.</span></h3></div>'
+PESSOAIS.append({
+    "slug": "piraque-sepultando-a-fome", "client": "Piraquê", "year": "2026",
+    "cover": "capas/piraque-sepultando-a-fome.webp",
+    "title": "Sepultando a fome.", "accent": "#2E6B4F",
+    "tags": ["Projeto pessoal", "Crispim × Redhook", "Halloween", "OOH"],
+    "only_extra": True, "alt_label": "Piraquê, Sepultando a fome.",
+    "body": [
+        "Um biscoito Piraquê mata a fome. Para o Halloween, os biscoitos viraram lápides numa campanha que brinca com fome e morte.",
+    ],
+    "highlights": [],
+    "extra": [
+        ("html", COOKIES),
+        ("lead", "Um projeto de Halloween para a Piraquê, criado num exercício em parceria entre a agência Crispim e a Redhook School."),
+        ("txt", "O insight é simples: um biscoito Piraquê mata a fome. Daí nasceu a ideia de transformar os biscoitos em lápides e explorar o universo fúnebre do Halloween em mensagens que brincam com fome e morte."),
+        ("row", [("p/poster-1.webp", "Fome de matar?"), ("p/poster-2.webp", "Morrer de fome?"), ("p/poster-3.webp", "Morreria por um biscoito?"), ("p/poster-4.webp", "Comer cérebro?")], "pq-storm"),
+        ("txt", "Quatro perguntas de terror e uma resposta só: não tem por que, tem Piraquê. Em cada peça, um produto da marca é o protagonista de um cemitério cheio de névoa, lápides e raios."),
+        ("html", CLOCK),
+        ("img", "p/relogio-1.webp", "half"), ("img", "p/relogio-2.webp", "half"),
+        ("img", "p/relogio-3.webp", "half"), ("img", "p/relogio-4.webp", "half"),
+        ("txt", "Na rua, as peças ocupam os relógios digitais da cidade e aparecem no caminho de quem está com fome."),
+        ("txt", "Ideia criada pelo Grupo 04: Amanda Sancar, Jusciane Rocha, Leticia Leal, Rafael Araújo e Raphaela Passamai."),
+    ],
+})
