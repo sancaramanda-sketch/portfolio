@@ -25,14 +25,18 @@ ABOUT = [
 ]
 
 EXPERIENCE = [
-    ("2024 — atual", "Dentsu Creative", "Assistente de Arte",
+    ("jul 2024 — atual", "Dentsu Creative", "Assistente de Arte",
      "Direção de arte, apoio na preparação de apresentações de grandes ideias aos clientes, visualização de conceitos e interpretação em design, garantindo que tom e posicionamento de marca se traduzam em execuções criativas que geram impacto real para o negócio do cliente."),
-    ("2022 — 2024", "Ilumno", "Assistente Web e Produtora de Conteúdo",
-     "Ajustes de site e front-end, criação de conteúdos comparativos com concorrentes, atendimento a clientes internos e stakeholders. Direção de arte para redes sociais e anúncios, montagem de materiais digitais, edição de imagem/vídeo e edição de HTML."),
-    ("2018 — 2022", "CRIVO Arquitetura e Construção", "Arquiteta e Urbanista",
+    ("out 2023 — jun 2024", "Ilumno", "Produtora de Conteúdo",
+     "Direção de arte para redes sociais e anúncios, montagem de materiais digitais, edição de imagem/vídeo e edição de HTML."),
+    ("jul 2022 — out 2023", "Ilumno", "Assistente Web",
+     "Ajustes de site e front-end, criação de conteúdos comparativos com concorrentes, atendimento a clientes internos e stakeholders."),
+    ("jan 2022 — dez 2022", "CRIVO Arquitetura e Construção", "Arquiteta e Urbanista",
      "Projetos residenciais unifamiliares e multifamiliares."),
-    ("2016 — 2018", "UVA", "Assistente Administrativo e Consultora de Vendas",
-     "Planejamento de ficha financeira, atendimento ao aluno e acordos financeiros, ligações outbound e inbound."),
+    ("fev 2018 — jan 2020", "UVA", "Assistente Administrativo",
+     "Planejamento de ficha financeira, atendimento ao aluno e acordos financeiros."),
+    ("fev 2016 — jan 2018", "UVA", "Consultora de Vendas",
+     "Atendimento e consultoria educacional para captação de alunos, ligações outbound e inbound."),
 ]
 
 CASES = [

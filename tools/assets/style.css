@@ -121,10 +121,10 @@ img,video{display:block;max-width:100%}
 .exp-wrap{padding:110px var(--pad);max-width:1300px;margin:0 auto}
 .exp-wrap h2{font-size:clamp(40px,5vw,76px);margin:0 0 32px}
 .exp{list-style:none;margin:0;padding:0}
-.exp li{display:grid;grid-template-columns:160px 1fr 1.4fr;gap:8px 32px;padding:26px 12px;border-top:1px solid var(--line);border-radius:14px;transition:background .3s}
+.exp li{display:grid;grid-template-columns:200px 1fr 1.4fr;gap:8px 32px;padding:26px 12px;border-top:1px solid var(--line);border-radius:14px;transition:background .3s}
 .exp li:hover{background:var(--soft)}
 .exp li:last-child{border-bottom:1px solid var(--line)}
-.exp-when{font-weight:700}
+.exp-when{font-weight:700;white-space:nowrap}
 .exp-what{color:var(--muted);font-size:15px}
 
 /* contato */
