@@ -229,7 +229,7 @@ PESSOAIS = [
             ("video", "p/gameplay.mp4", "full", "p/gameplay-poster.webp"),
             ("txt", "Tudo começa nas classificatórias e termina numa grande final ao vivo, narrada por streamers e criadores de conteúdo, levando a verdade da marca pra onde essa geração realmente está."),
             ("img", "p/final.webp", "full"),
-            ("txt", "Projeto criado para um exercício do curso da Redhook School (Aula 04), em grupo com Jéssica Falcão e Dhussan Gabriel. O briefing pedia uma ideia em formato livre para contar ao público jovem, de 18 a 34 anos, que a Wendy's usa carne fresca e nunca congelada, com um tom irreverente e bem-humorado."),
+            ("txt", "Projeto criado para um exercício do curso da Redhook School (Aula 04), em grupo com Jéssica Falcão. O briefing pedia uma ideia em formato livre para contar ao público jovem, de 18 a 34 anos, que a Wendy's usa carne fresca e nunca congelada, com um tom irreverente e bem-humorado."),
         ],
     },
 ]
